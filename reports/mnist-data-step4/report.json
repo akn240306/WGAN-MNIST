@@ -1,0 +1,279 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-12-08T03:34:41.053908+00:00",
+  "scope": "MNIST source integrity, raw schema, split-index isolation and transformed batch checks. No model training or quality evaluation. All raw samples were checked for schema/labels; one transformed batch per split was inspected. Content-level duplicate-image auditing and writer-disjoint evaluation are not part of these checks.",
+  "dataset": "MNIST",
+  "torch_version": "2.15.0",
+  "torchvision_version": "0.29.2",
+  "data_root": "/home/anh-kiet-nguyen/Documents/ChatGPT/AIMS_lab/Virtual_lab/data",
+  "available_source_mirrors": [
+    "https://ossci-datasets.s3.amazonaws.com/mnist/",
+    "http://yann.lecun.com/exdb/mnist/"
+  ],
+  "source_files": [
+    {
+      "archive": "train-images-idx3-ubyte.gz",
+      "expected_md5": "f68b3c2dcbeaaa9fbdd348bbdeb94873",
+      "md5_verified": true,
+      "archive_sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+      "archive_bytes": 9912422,
+      "raw_file": "train-images-idx3-ubyte",
+      "raw_sha256": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db",
+      "raw_matches_archive": true
+    },
+    {
+      "archive": "train-labels-idx1-ubyte.gz",
+      "expected_md5": "d53e105ee54ea40749a09fcbcd1e9432",
+      "md5_verified": true,
+      "archive_sha256": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c",
+      "archive_bytes": 28881,
+      "raw_file": "train-labels-idx1-ubyte",
+      "raw_sha256": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5",
+      "raw_matches_archive": true
+    },
+    {
+      "archive": "t10k-images-idx3-ubyte.gz",
+      "expected_md5": "9fb629c4189551a2d022fa330f9573f3",
+      "md5_verified": true,
+      "archive_sha256": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+      "archive_bytes": 1648877,
+      "raw_file": "t10k-images-idx3-ubyte",
+      "raw_sha256": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+      "raw_matches_archive": true
+    },
+    {
+      "archive": "t10k-labels-idx1-ubyte.gz",
+      "expected_md5": "ec29112dd5afa0611ce80d1b7f02629c",
+      "md5_verified": true,
+      "archive_sha256": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6",
+      "archive_bytes": 4542,
+      "raw_file": "t10k-labels-idx1-ubyte",
+      "raw_sha256": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2",
+      "raw_matches_archive": true
+    }
+  ],
+  "official_raw_partitions": {
+    "train": {
+      "shape": [
+        60000,
+        28,
+        28
+      ],
+      "dtype": "torch.uint8",
+      "pixel_range": [
+        0,
+        255
+      ]
+    },
+    "test": {
+      "shape": [
+        10000,
+        28,
+        28
+      ],
+      "dtype": "torch.uint8",
+      "pixel_range": [
+        0,
+        255
+      ]
+    }
+  },
+  "preprocessing": {
+    "image_shape": [
+      1,
+      28,
+      28
+    ],
+    "dtype": "float32",
+    "pixel_mapping": "raw_uint8 / 127.5 - 1",
+    "learned_statistics": false,
+    "augmentation": null
+  },
+  "split": {
+    "seed": 42,
+    "validation_per_class": 500,
+    "manifest_path": "/home/anh-kiet-nguyen/Documents/ChatGPT/AIMS_lab/Virtual_lab/data/MNIST/splits/seed-42-val-500-per-class.json",
+    "manifest_sha256": "f68a7c8678fede1fae3ca1a5889664535a9665a535527f0f0c4662ee242b4917",
+    "manifest_reload_unchanged": true,
+    "train_validation_indices_disjoint": true,
+    "train_validation_cover_official_train": true,
+    "test_source": "official MNIST test partition, not split from training"
+  },
+  "partitions": {
+    "train": {
+      "size": 55000,
+      "class_counts": [
+        5423,
+        6242,
+        5458,
+        5631,
+        5342,
+        4921,
+        5418,
+        5765,
+        5351,
+        5449
+      ],
+      "transformed_samples_checked": 64,
+      "checked_batch_shape": [
+        64,
+        1,
+        28,
+        28
+      ],
+      "image_dtype": "torch.float32",
+      "label_dtype": "torch.int64",
+      "checked_batch_pixel_range": [
+        -1.0,
+        1.0
+      ],
+      "shuffled": true,
+      "drop_last": false
+    },
+    "validation": {
+      "size": 5000,
+      "class_counts": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "transformed_samples_checked": 64,
+      "checked_batch_shape": [
+        64,
+        1,
+        28,
+        28
+      ],
+      "image_dtype": "torch.float32",
+      "label_dtype": "torch.int64",
+      "checked_batch_pixel_range": [
+        -1.0,
+        1.0
+      ],
+      "shuffled": false,
+      "drop_last": false
+    },
+    "test": {
+      "size": 10000,
+      "class_counts": [
+        980,
+        1135,
+        1032,
+        1010,
+        982,
+        892,
+        958,
+        1028,
+        974,
+        1009
+      ],
+      "transformed_samples_checked": 64,
+      "checked_batch_shape": [
+        64,
+        1,
+        28,
+        28
+      ],
+      "image_dtype": "torch.float32",
+      "label_dtype": "torch.int64",
+      "checked_batch_pixel_range": [
+        -1.0,
+        1.0
+      ],
+      "shuffled": false,
+      "drop_last": false
+    }
+  },
+  "preview": {
+    "path": "/home/anh-kiet-nguyen/Documents/ChatGPT/AIMS_lab/Virtual_lab/reports/mnist-data-step4/real-training-samples.png",
+    "selected_samples": [
+      {
+        "label": 0,
+        "official_train_index": 18581
+      },
+      {
+        "label": 0,
+        "official_train_index": 43593
+      },
+      {
+        "label": 1,
+        "official_train_index": 39057
+      },
+      {
+        "label": 1,
+        "official_train_index": 29849
+      },
+      {
+        "label": 2,
+        "official_train_index": 24897
+      },
+      {
+        "label": 2,
+        "official_train_index": 26348
+      },
+      {
+        "label": 3,
+        "official_train_index": 30986
+      },
+      {
+        "label": 3,
+        "official_train_index": 35093
+      },
+      {
+        "label": 4,
+        "official_train_index": 23393
+      },
+      {
+        "label": 4,
+        "official_train_index": 11073
+      },
+      {
+        "label": 5,
+        "official_train_index": 11542
+      },
+      {
+        "label": 5,
+        "official_train_index": 46635
+      },
+      {
+        "label": 6,
+        "official_train_index": 41134
+      },
+      {
+        "label": 6,
+        "official_train_index": 8720
+      },
+      {
+        "label": 7,
+        "official_train_index": 39113
+      },
+      {
+        "label": 7,
+        "official_train_index": 58848
+      },
+      {
+        "label": 8,
+        "official_train_index": 52900
+      },
+      {
+        "label": 8,
+        "official_train_index": 53865
+      },
+      {
+        "label": 9,
+        "official_train_index": 46444
+      },
+      {
+        "label": 9,
+        "official_train_index": 31456
+      }
+    ]
+  }
+}

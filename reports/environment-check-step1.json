@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-12-08T01:29:43.188946+00:00",
+  "scope": "CPU environment smoke checks only. No MNIST download or training; no production WGAN-GP implementation validated.",
+  "environment": {
+    "prefix": "/home/anh-kiet-nguyen/anaconda3/envs/wgan-gp-mnist",
+    "executable": "/home/anh-kiet-nguyen/anaconda3/envs/wgan-gp-mnist/bin/python",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "packages": {
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "numpy": "2.5.5",
+      "matplotlib": "3.11.2",
+      "pillow": "13.0.0",
+      "pytest": "9.2.0"
+    },
+    "torch_cuda_build": null,
+    "torch_hip_build": null,
+    "torch_cuda_available": false,
+    "torch_cpu_threads": 10
+  },
+  "checks": [
+    {
+      "name": "numpy_torch_cpu",
+      "status": "passed"
+    },
+    {
+      "name": "image_conversion_and_scaling",
+      "status": "passed"
+    },
+    {
+      "name": "torchvision_native_cpu_operator",
+      "status": "passed"
+    },
+    {
+      "name": "gradient_through_input_gradient_float32",
+      "status": "passed",
+      "gradient_norms": [
+        5.0,
+        5.0
+      ],
+      "penalty": 16.0,
+      "weight_gradients": [
+        4.800000190734863,
+        6.400000095367432
+      ]
+    },
+    {
+      "name": "headless_png_output",
+      "status": "passed"
+    }
+  ]
+}

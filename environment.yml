@@ -1,0 +1,12 @@
+name: wgan-gp-mnist
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12.16
+  - pytorch-cpu=2.15.0
+  - "torchvision=0.29.2=cpu*"
+  - numpy=2.5.5
+  - matplotlib-base=3.11.2
+  - pillow=13.0.0
+  - pytest=9.2.0

@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "dtype": "float32",
+  "cpu_threads": 1,
+  "data": {
+    "validation_per_class": 500,
+    "num_workers": 0
+  },
+  "model": {
+    "noise_dim": 100,
+    "num_classes": 10,
+    "image_shape": [1, 28, 28],
+    "generator_hidden_dims": [128, 256],
+    "critic_hidden_dims": [256, 128],
+    "critic_negative_slope": 0.2
+  },
+  "training": {
+    "batch_size": 64,
+    "n_critic": 5,
+    "gradient_penalty_weight": 10.0,
+    "learning_rate": 0.0001,
+    "adam_betas": [0.0, 0.9],
+    "max_generator_steps": 50000,
+    "max_train_seconds": 3000
+  },
+  "logging": {
+    "sample_every_generator_steps": 25,
+    "samples_per_class": 5
+  },
+  "paths": {
+    "data_dir": "data",
+    "runs_dir": "runs"
+  }
+}

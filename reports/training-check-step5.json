@@ -1,0 +1,190 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-12-08T04:07:42.188725+00:00",
+  "scope": "Bounded CPU training integration check, not a digit-quality or conditional-accuracy evaluation.",
+  "run_dir": "/home/anh-kiet-nguyen/Documents/ChatGPT/AIMS_lab/Virtual_lab/runs/step5-smoke",
+  "config": {
+    "seed": 42,
+    "device": "cpu",
+    "dtype": "float32",
+    "cpu_threads": 1,
+    "data": {
+      "validation_per_class": 500,
+      "num_workers": 0
+    },
+    "model": {
+      "noise_dim": 100,
+      "num_classes": 10,
+      "image_shape": [
+        1,
+        28,
+        28
+      ],
+      "generator_hidden_dims": [
+        128,
+        256
+      ],
+      "critic_hidden_dims": [
+        256,
+        128
+      ],
+      "critic_negative_slope": 0.2
+    },
+    "training": {
+      "batch_size": 64,
+      "n_critic": 5,
+      "gradient_penalty_weight": 10.0,
+      "learning_rate": 0.0001,
+      "adam_betas": [
+        0.0,
+        0.9
+      ],
+      "max_generator_steps": 100,
+      "max_train_seconds": 600
+    },
+    "logging": {
+      "sample_every_generator_steps": 25,
+      "samples_per_class": 5
+    },
+    "paths": {
+      "data_dir": "data",
+      "runs_dir": "runs"
+    }
+  },
+  "config_sha256": "3bf0681ed5a8ae25e8c67d8fb1f734022b2048c97d652646916d752f35fe4762",
+  "versions": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "runtime": {
+    "device": "cpu",
+    "dtype": "float32",
+    "cpu_threads": 1,
+    "deterministic_algorithms": true
+  },
+  "data": {
+    "train_size": 55000,
+    "validation_used": false,
+    "test_used": false,
+    "split_path": "/home/anh-kiet-nguyen/Documents/ChatGPT/AIMS_lab/Virtual_lab/data/MNIST/splits/seed-42-val-500-per-class.json",
+    "split_sha256": "f68a7c8678fede1fae3ca1a5889664535a9665a535527f0f0c4662ee242b4917",
+    "source_files": [
+      {
+        "archive": "train-images-idx3-ubyte.gz",
+        "expected_md5": "f68b3c2dcbeaaa9fbdd348bbdeb94873",
+        "md5_verified": true,
+        "archive_sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+        "archive_bytes": 9912422,
+        "raw_file": "train-images-idx3-ubyte",
+        "raw_sha256": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db",
+        "raw_matches_archive": true
+      },
+      {
+        "archive": "train-labels-idx1-ubyte.gz",
+        "expected_md5": "d53e105ee54ea40749a09fcbcd1e9432",
+        "md5_verified": true,
+        "archive_sha256": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c",
+        "archive_bytes": 28881,
+        "raw_file": "train-labels-idx1-ubyte",
+        "raw_sha256": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5",
+        "raw_matches_archive": true
+      },
+      {
+        "archive": "t10k-images-idx3-ubyte.gz",
+        "expected_md5": "9fb629c4189551a2d022fa330f9573f3",
+        "md5_verified": true,
+        "archive_sha256": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+        "archive_bytes": 1648877,
+        "raw_file": "t10k-images-idx3-ubyte",
+        "raw_sha256": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+        "raw_matches_archive": true
+      },
+      {
+        "archive": "t10k-labels-idx1-ubyte.gz",
+        "expected_md5": "ec29112dd5afa0611ce80d1b7f02629c",
+        "md5_verified": true,
+        "archive_sha256": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6",
+        "archive_bytes": 4542,
+        "raw_file": "t10k-labels-idx1-ubyte",
+        "raw_sha256": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2",
+        "raw_matches_archive": true
+      }
+    ]
+  },
+  "source_sha256": {
+    "wgan_gp/models.py": "9e22d14c4ea6f41daad936d7a173400648ebc32aa8a92f6d6d6f65a50a7b19b3",
+    "wgan_gp/losses.py": "64483c824edc315dc798be0688cf3d5492c6770be0e14f499b3cfb89750ddfa6",
+    "wgan_gp/gradient_penalty.py": "fdf28f0c35cd6a8aa667ccba5d7b51089c864e38389f8a7891a9bdca96c32211",
+    "wgan_gp/data.py": "f8abd68b013d4e777bde5997f1c9afb368bd202132a6e86905b52f3db7095c2c",
+    "wgan_gp/training.py": "6269a3626e49a73e080f1856ccdc18f7911d5b81acf0ab499881c94f1bbc76e6",
+    "wgan_gp/checkpoint.py": "f230079e508700f97474ddad66f03c34c569571ddbac13a6d8cc4bb0504dc4b3",
+    "scripts/train_mnist.py": "5747de2f7d9b2d856d112c9b85f4ef992adbd6c781a518ca81b5aeada2f2b536"
+  },
+  "training": {
+    "generator_updates": 100,
+    "critic_updates": 500,
+    "real_samples_seen": 32000,
+    "completed_epochs": 0,
+    "batches_in_epoch": 500,
+    "stop_reason": "max_generator_steps",
+    "elapsed_seconds": 5.293342149001546
+  },
+  "first_cycle": {
+    "generator_step": 1,
+    "critic_steps": 5,
+    "real_samples_seen": 320,
+    "completed_epochs": 0,
+    "batches_in_epoch": 5,
+    "critic_loss": 7.897050189971924,
+    "score_gap": 0.2700502425432205,
+    "gradient_penalty": 0.8167100071907043,
+    "weighted_gradient_penalty": 8.167100071907043,
+    "real_score": 0.26419470459222794,
+    "fake_score": -0.0058555376250296835,
+    "critic_parameter_grad_norm": 8.333288478851319,
+    "generator_loss": 0.010143882595002651,
+    "generator_parameter_grad_norm": 0.23625080287456512,
+    "elapsed_seconds": 0.04375917799916351
+  },
+  "last_cycle": {
+    "generator_step": 100,
+    "critic_steps": 500,
+    "real_samples_seen": 32000,
+    "completed_epochs": 0,
+    "batches_in_epoch": 500,
+    "critic_loss": -6.266635990142822,
+    "score_gap": 7.04887809753418,
+    "gradient_penalty": 0.0782242089509964,
+    "weighted_gradient_penalty": 0.782242089509964,
+    "real_score": 25.83413314819336,
+    "fake_score": 18.78525505065918,
+    "critic_parameter_grad_norm": 1.4633573293685913,
+    "generator_loss": -18.160863876342773,
+    "generator_parameter_grad_norm": 8.120001792907715,
+    "elapsed_seconds": 5.103747507000662
+  },
+  "checks": {
+    "all_logged_values_finite": true,
+    "critic_to_generator_ratio_correct": true,
+    "critic_loss_identity_checked": true,
+    "checkpoint_generator_output_exact": true,
+    "checkpoint_critic_output_exact": true,
+    "generator_parameter_change_l2": 4.637197017669678,
+    "critic_parameter_change_l2": 3.6508474349975586
+  },
+  "artifacts": {
+    "metrics": "/home/anh-kiet-nguyen/Documents/ChatGPT/AIMS_lab/Virtual_lab/runs/step5-smoke/metrics.csv",
+    "checkpoint": "/home/anh-kiet-nguyen/Documents/ChatGPT/AIMS_lab/Virtual_lab/runs/step5-smoke/checkpoint.pt",
+    "initial_samples": "/home/anh-kiet-nguyen/Documents/ChatGPT/AIMS_lab/Virtual_lab/runs/step5-smoke/samples-step-0000.png",
+    "final_samples": "/home/anh-kiet-nguyen/Documents/ChatGPT/AIMS_lab/Virtual_lab/runs/step5-smoke/samples-step-0100.png",
+    "curves": "/home/anh-kiet-nguyen/Documents/ChatGPT/AIMS_lab/Virtual_lab/runs/step5-smoke/training-curves.png"
+  },
+  "limitations": [
+    "100 G updates by default; no claim of convergence, readable digits, label fidelity or diversity.",
+    "Critic gap is not an exact Wasserstein distance; losses need not decrease monotonically or approach zero.",
+    "Reproducibility is targeted on this CPU environment; cross-version/hardware bitwise equality is not guaranteed.",
+    "model/optimizer restoration; exact mid-epoch iterator resume not implemented"
+  ]
+}

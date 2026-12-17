@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-12-08T03:17:30.216953+00:00",
+  "torch_version": "2.15.0",
+  "device": "cpu",
+  "dtype": "float32",
+  "scope": "Analytical objective checks on synthetic values only. No MNIST data or training. Separate pytest integration checks exercise one optimizer update per network on synthetic samples.",
+  "loss_example": {
+    "real_scores": [
+      3.0,
+      5.0
+    ],
+    "fake_scores": [
+      1.0,
+      1.0
+    ],
+    "provided_unweighted_gp": 0.20000000298023224,
+    "gp_weight": 10,
+    "critic_score_gap": 3.0,
+    "critic_loss": -1.0,
+    "generator_loss": -1.0,
+    "critic_derivative_wrt_real_scores": [
+      -0.5,
+      -0.5
+    ],
+    "critic_derivative_wrt_fake_scores": [
+      0.5,
+      0.5
+    ],
+    "critic_derivative_wrt_gp": 10.0,
+    "generator_derivative_wrt_fake_scores": [
+      -0.5,
+      -0.5
+    ]
+  },
+  "linear_reference": {
+    "weights": [
+      3.0,
+      4.0
+    ],
+    "expected_gp": 16.0,
+    "computed_gp": 16.0,
+    "expected_weight_derivative": [
+      4.8,
+      6.4
+    ],
+    "computed_weight_derivative": [
+      4.800000190734863,
+      6.400000095367432
+    ]
+  },
+  "quadratic_reference": {
+    "epsilon": [
+      0.25,
+      0.75
+    ],
+    "expected_interpolated_first_feature": [
+      0.5,
+      3.5
+    ],
+    "expected_gp": 18.0,
+    "computed_gp": 18.0,
+    "expected_scale_derivative": 42.0,
+    "computed_scale_derivative": 42.0
+  }
+}
